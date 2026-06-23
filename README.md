@@ -23,15 +23,29 @@ The project covers the complete Machine Learning workflow:
 
 ## 📂 Project Structure
 
+```text
 ipl-win-predictor/
 │
 ├── app/
+│   └── app.py
+│
 ├── data/
+│   ├── raw/
+│   └── processed/
+│
 ├── models/
+│   └── ipl_model.pkl
+│
 ├── notebooks/
+│   ├── 01_data_cleaning.ipynb
+│   ├── 02_eda.ipynb
+│   ├── 03_feature_engineering.ipynb
+│   └── 04_model_building.ipynb
+│
 ├── images/
 ├── requirements.txt
 └── README.md
+```
 
 
 ## ⚙️ Technologies Used
