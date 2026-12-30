@@ -1,0 +1,370 @@
+{
+  "generated_at_utc": "2026-12-27T05:41:58+00:00",
+  "split": {
+    "train": [
+      2008,
+      2022
+    ],
+    "validation": 2023,
+    "test": 2024,
+    "selection_metric": "validation_log_loss",
+    "final_fit": "train + validation (2008-2023)",
+    "test_evaluations": 1
+  },
+  "metric_definitions": {
+    "accuracy": "threshold probability >= 0.5 predicts class 1",
+    "log_loss": "binary log loss with probabilities clipped to [1e-15, 1-1e-15]",
+    "brier": "mean squared error of predicted probability"
+  },
+  "prematch": {
+    "description": "Pre-match, after toss. Strictly earlier-date history only; no-result matches dropped; same-day matches held back.",
+    "target": "team1_win",
+    "features": [
+      "team1_win_rate",
+      "team2_win_rate",
+      "team1_recent_form",
+      "team2_recent_form",
+      "h2h_team1_win_rate",
+      "team1_venue_win_rate",
+      "team2_venue_win_rate",
+      "toss_winner_is_team1",
+      "toss_decision_field"
+    ],
+    "symmetry": "Training rows swap-augmented; prediction averages 0.5 * (p(x) + 1 - p(swap(x))).",
+    "rate_smoothing": "Beta(2, 2) prior (4 pseudo-matches at 0.5); recent form is last 5 earlier matches with the same prior.",
+    "rows": {
+      "train": 946,
+      "validation": 73,
+      "test": 71
+    },
+    "candidates_validation": {
+      "logistic_regression": {
+        "n": 73,
+        "accuracy": 0.5342465753424658,
+        "log_loss": 0.6901315118029273,
+        "brier": 0.2484867141025255
+      },
+      "random_forest": {
+        "n": 73,
+        "accuracy": 0.4794520547945205,
+        "log_loss": 0.6966497636197737,
+        "brier": 0.25179436068437516
+      },
+      "hist_gradient_boosting": {
+        "n": 73,
+        "accuracy": 0.5068493150684932,
+        "log_loss": 0.7262659125405176,
+        "brier": 0.26482903565435995
+      }
+    },
+    "selected_model": "logistic_regression",
+    "validation": {
+      "n": 73,
+      "accuracy": 0.5342465753424658,
+      "log_loss": 0.6901315118029273,
+      "brier": 0.2484867141025255
+    },
+    "test": {
+      "n": 71,
+      "accuracy": 0.5070422535211268,
+      "log_loss": 0.7017598346635417,
+      "brier": 0.25427896347304646
+    },
+    "baselines_validation": {
+      "coin_flip": {
+        "n": 73,
+        "accuracy": 0.547945205479452,
+        "log_loss": 0.6931471805599453,
+        "brier": 0.25
+      },
+      "train_base_rate": {
+        "n": 73,
+        "accuracy": 0.547945205479452,
+        "log_loss": 0.6918374994323745,
+        "brier": 0.24934520524678305
+      },
+      "historical_win_rate_ratio": {
+        "n": 73,
+        "accuracy": 0.6164383561643836,
+        "log_loss": 0.6769309571434801,
+        "brier": 0.24191864484348388
+      }
+    },
+    "baselines_test": {
+      "coin_flip": {
+        "n": 71,
+        "accuracy": 0.49295774647887325,
+        "log_loss": 0.6931471805599455,
+        "brier": 0.25
+      },
+      "train_base_rate": {
+        "n": 71,
+        "accuracy": 0.49295774647887325,
+        "log_loss": 0.6936498803748904,
+        "brier": 0.2502513068028351
+      },
+      "historical_win_rate_ratio": {
+        "n": 71,
+        "accuracy": 0.5211267605633803,
+        "log_loss": 0.7037563514703618,
+        "brier": 0.25525231852376684
+      }
+    },
+    "test_baseline_note": "Baseline priors use train+validation (2008-2023), matching the final model's information cutoff.",
+    "calibration_bins_test": [
+      {
+        "count": 15,
+        "mean_predicted": 0.430939,
+        "observed_win_rate": 0.4,
+        "min_predicted": 0.38238,
+        "max_predicted": 0.447752
+      },
+      {
+        "count": 14,
+        "mean_predicted": 0.464821,
+        "observed_win_rate": 0.714286,
+        "min_predicted": 0.449078,
+        "max_predicted": 0.474707
+      },
+      {
+        "count": 14,
+        "mean_predicted": 0.490608,
+        "observed_win_rate": 0.357143,
+        "min_predicted": 0.47762,
+        "max_predicted": 0.500115
+      },
+      {
+        "count": 14,
+        "mean_predicted": 0.519122,
+        "observed_win_rate": 0.571429,
+        "min_predicted": 0.500326,
+        "max_predicted": 0.539599
+      },
+      {
+        "count": 14,
+        "mean_predicted": 0.554228,
+        "observed_win_rate": 0.428571,
+        "min_predicted": 0.539977,
+        "max_predicted": 0.57134
+      }
+    ],
+    "model_path": "models\\prematch_model.joblib"
+  },
+  "chase": {
+    "description": "Live second-innings chase before each delivery. Decided, non-DLS, non-super-over matches only; DLS/super-over matches excluded; dead pre-delivery states excluded.",
+    "target": "chase_win",
+    "numeric_features": [
+      "target",
+      "runs_needed",
+      "balls_left",
+      "wickets_left",
+      "current_run_rate",
+      "required_run_rate"
+    ],
+    "categorical_features": [
+      "venue",
+      "batting_team",
+      "bowling_team"
+    ],
+    "features": [
+      "target",
+      "runs_needed",
+      "balls_left",
+      "wickets_left",
+      "current_run_rate",
+      "required_run_rate",
+      "venue",
+      "batting_team",
+      "bowling_team"
+    ],
+    "state_definition": {
+      "target": "first_innings_runs + 1",
+      "runs_needed": "target - runs_before_delivery",
+      "balls_left": "target_overs*6 - legal_balls_before_delivery",
+      "wickets_left": "10 - wickets_before_delivery (retired hurt/not out not counted as wickets)",
+      "current_run_rate": "runs_before*6/legal_balls_before (0 at start)",
+      "required_run_rate": "runs_needed*6/balls_left"
+    },
+    "rows": {
+      "train": 105981,
+      "validation": 8425,
+      "test": 8209
+    },
+    "matches": {
+      "train": 913,
+      "validation": 71,
+      "test": 71
+    },
+    "candidates_validation": {
+      "logistic_regression": {
+        "n": 8425,
+        "accuracy": 0.7646290801186943,
+        "log_loss": 0.5574258628647325,
+        "brier": 0.17490945449583045
+      },
+      "hist_gradient_boosting": {
+        "n": 8425,
+        "accuracy": 0.7524035608308606,
+        "log_loss": 0.7267350093341094,
+        "brier": 0.20164620019315746
+      }
+    },
+    "selected_model": "logistic_regression",
+    "validation": {
+      "n": 8425,
+      "accuracy": 0.7646290801186943,
+      "log_loss": 0.5574258628647325,
+      "brier": 0.17490945449583045
+    },
+    "test": {
+      "n": 8209,
+      "accuracy": 0.7952247533195274,
+      "log_loss": 0.47649218815441424,
+      "brier": 0.14975479299861336
+    },
+    "baselines_validation": {
+      "coin_flip": {
+        "n": 8425,
+        "accuracy": 0.4346587537091988,
+        "log_loss": 0.6931471805599452,
+        "brier": 0.25
+      },
+      "train_base_rate": {
+        "n": 8425,
+        "accuracy": 0.4346587537091988,
+        "log_loss": 0.7027613563467736,
+        "brier": 0.2548008200052294
+      },
+      "run_rate_pace_rule": {
+        "n": 8425,
+        "accuracy": 0.714540059347181,
+        "log_loss": 0.6692510837303658,
+        "brier": 0.23806567093296274
+      }
+    },
+    "baselines_test": {
+      "coin_flip": {
+        "n": 8209,
+        "accuracy": 0.4775246680472652,
+        "log_loss": 0.6931471805599453,
+        "brier": 0.25
+      },
+      "train_base_rate": {
+        "n": 8209,
+        "accuracy": 0.4775246680472652,
+        "log_loss": 0.6962542679102495,
+        "brier": 0.2515522753973787
+      },
+      "run_rate_pace_rule": {
+        "n": 8209,
+        "accuracy": 0.7494213667925448,
+        "log_loss": 0.6713491692224651,
+        "brier": 0.2391084252965948
+      }
+    },
+    "test_baseline_note": "Baseline priors use train+validation (2008-2023), matching the final model's information cutoff.",
+    "calibration_bins_test": [
+      {
+        "count": 821,
+        "mean_predicted": 0.003677,
+        "observed_win_rate": 0.010962,
+        "min_predicted": 1e-06,
+        "max_predicted": 0.011697
+      },
+      {
+        "count": 821,
+        "mean_predicted": 0.021274,
+        "observed_win_rate": 0.152253,
+        "min_predicted": 0.011713,
+        "max_predicted": 0.032152
+      },
+      {
+        "count": 821,
+        "mean_predicted": 0.049384,
+        "observed_win_rate": 0.199756,
+        "min_predicted": 0.0322,
+        "max_predicted": 0.071567
+      },
+      {
+        "count": 821,
+        "mean_predicted": 0.10916,
+        "observed_win_rate": 0.294762,
+        "min_predicted": 0.07165,
+        "max_predicted": 0.151457
+      },
+      {
+        "count": 821,
+        "mean_predicted": 0.210715,
+        "observed_win_rate": 0.313033,
+        "min_predicted": 0.151741,
+        "max_predicted": 0.277134
+      },
+      {
+        "count": 821,
+        "mean_predicted": 0.366474,
+        "observed_win_rate": 0.436054,
+        "min_predicted": 0.277259,
+        "max_predicted": 0.455887
+      },
+      {
+        "count": 821,
+        "mean_predicted": 0.547017,
+        "observed_win_rate": 0.598051,
+        "min_predicted": 0.456072,
+        "max_predicted": 0.633695
+      },
+      {
+        "count": 821,
+        "mean_predicted": 0.727179,
+        "observed_win_rate": 0.80268,
+        "min_predicted": 0.633805,
+        "max_predicted": 0.814715
+      },
+      {
+        "count": 821,
+        "mean_predicted": 0.886211,
+        "observed_win_rate": 0.968331,
+        "min_predicted": 0.814718,
+        "max_predicted": 0.939567
+      },
+      {
+        "count": 820,
+        "mean_predicted": 0.974399,
+        "observed_win_rate": 1.0,
+        "min_predicted": 0.939606,
+        "max_predicted": 0.999219
+      }
+    ],
+    "model_path": "models\\chase_model.joblib",
+    "accuracy_by_overs_test": {
+      "overs_1_6": {
+        "label": "Overs 1-6",
+        "n": 2669,
+        "accuracy": 0.7085050580741851,
+        "log_loss": 0.6306267331183628,
+        "brier": 0.20018269011877252
+      },
+      "overs_7_15": {
+        "label": "Overs 7-15",
+        "n": 3868,
+        "accuracy": 0.8226473629782833,
+        "log_loss": 0.4589266312106836,
+        "brier": 0.14090480314553164
+      },
+      "overs_16_20": {
+        "label": "Overs 16-20",
+        "n": 1672,
+        "accuracy": 0.8702153110047847,
+        "log_loss": 0.271084576760617,
+        "brier": 0.08973069212422069
+      }
+    },
+    "accuracy_by_overs_note": "2024 test, 1-based match overs; each bucket averages every live chase delivery in that phase."
+  },
+  "artifacts": {
+    "prematch_model": "models\\prematch_model.joblib",
+    "chase_model": "models\\chase_model.joblib",
+    "calibration_chart": "reports\\calibration_test.png",
+    "metrics": "reports\\model_metrics.json"
+  }
+}
